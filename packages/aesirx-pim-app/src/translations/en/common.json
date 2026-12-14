@@ -510,7 +510,9 @@
   "txt_woo_syncing": "Syncing...",
   "txt_woo_sync_product": "Sync Product",
   "txt_woo_syncing_product": "Syncing...",
-  "txt_woo_product_synced": "Synced {n} product(s) to WooCommerce",
+  "txt_woo_synced": "Synced",
+  "txt_woo_retry_sync": "Retry Sync",
+  "txt_woo_product_synced": "Synced {{n}} product(s) to WooCommerce",
   "txt_woo_sync_product_failed": "Sync product failed",
   "txt_close": "Close"
 }

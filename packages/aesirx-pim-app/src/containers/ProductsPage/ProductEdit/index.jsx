@@ -129,28 +129,60 @@ const EditProduct = observer(
       this.validator.showMessages();
     }
 
+    // Sync is in flight (instance flag: setState is async, so a fast double-click
+    // would otherwise slip past the state check and fire two requests).
+    syncInFlight = false;
+
     handleSyncProduct = async () => {
       const { t } = this.props;
-      if (!this.isEdit || this.state.syncingProduct) return;
+      if (!this.isEdit || this.syncInFlight) return;
       const id = Number(this.props.match.params?.id);
       if (!id) return;
+      this.syncInFlight = true;
       this.setState({ syncingProduct: true });
       try {
         const data = await wooSend({ id }, 'syncProduct');
         const synced = data?.synced ?? 0;
         const errors = data?.errors ?? [];
-        if (errors.length > 0) {
-          notify(errors.map((e) => `#${e.id}: ${e.error}`).join('\n'), 'error');
+        if (errors.length > 0 || synced < 1) {
+          notify(t('txt_woo_sync_product_failed'), 'error');
         } else {
-          notify(t('txt_woo_product_synced', { n: synced || 1 }), 'success');
-          await this.productDetailViewModel.initializeData();
+          notify(t('txt_woo_product_synced', { n: synced }), 'success');
         }
       } catch (error) {
-        notify(error?.message || t('txt_woo_sync_product_failed'), 'error');
+        console.error(error);
+        notify(t('txt_woo_sync_product_failed'), 'error');
       } finally {
+        // The button is driven purely by the persisted woo_product_sync /
+        // woo_sync_error flags, so reload them whatever the outcome.
+        await this.productDetailViewModel.initializeData();
+        this.syncInFlight = false;
         this.setState({ syncingProduct: false });
       }
     };
+
+    getSyncButton() {
+      const { t } = this.props;
+      const { syncingProduct } = this.state;
+      const persisted =
+        this.productDetailViewModel.productDetailViewModel.formPropsData?.[
+          PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_PRODUCT_SYNC
+        ] === true;
+      if (syncingProduct) {
+        return { label: t('txt_woo_syncing_product'), variant: 'outline-primary', disabled: true };
+      }
+      const persistedError =
+        this.productDetailViewModel.productDetailViewModel.formPropsData?.[
+          PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_SYNC_ERROR
+        ] === true;
+      if (persistedError) {
+        return { label: t('txt_woo_retry_sync'), variant: 'outline-warning', disabled: false };
+      }
+      if (persisted) {
+        return { label: t('txt_woo_synced'), variant: 'success', disabled: true };
+      }
+      return { label: t('txt_woo_sync_product'), variant: 'outline-primary', disabled: false };
+    }
 
     render() {
       const { t } = this.props;
@@ -170,18 +202,20 @@ const EditProduct = observer(
               redirectUrl={'/products/all'}
             />
             <div className="position-relative d-flex align-items-center gap-2">
-              {this.isEdit && (
-                <Button
-                  variant="outline-primary"
-                  onClick={this.handleSyncProduct}
-                  disabled={this.state.syncingProduct}
-                  className="fw-semibold"
-                >
-                  {this.state.syncingProduct
-                    ? t('txt_woo_syncing_product')
-                    : t('txt_woo_sync_product')}
-                </Button>
-              )}
+              {this.isEdit &&
+                (() => {
+                  const syncButton = this.getSyncButton();
+                  return (
+                    <Button
+                      variant={syncButton.variant}
+                      onClick={this.handleSyncProduct}
+                      disabled={syncButton.disabled}
+                      className="fw-semibold"
+                    >
+                      {syncButton.label}
+                    </Button>
+                  );
+                })()}
               <ActionsBar
                 buttons={[
                   {

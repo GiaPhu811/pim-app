@@ -502,7 +502,9 @@
   "txt_woo_syncing": "Đang đồng bộ...",
   "txt_woo_sync_product": "Đồng bộ sản phẩm",
   "txt_woo_syncing_product": "Đang đồng bộ...",
-  "txt_woo_product_synced": "Đã đồng bộ {n} sản phẩm lên WooCommerce",
+  "txt_woo_synced": "Đã đồng bộ",
+  "txt_woo_retry_sync": "Thử đồng bộ lại",
+  "txt_woo_product_synced": "Đã đồng bộ {{n}} sản phẩm lên WooCommerce",
   "txt_woo_sync_product_failed": "Đồng bộ sản phẩm thất bại",
   "txt_close": "Đóng"
 }

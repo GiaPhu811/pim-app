@@ -509,7 +509,9 @@
   "txt_woo_syncing": "Synchronisation...",
   "txt_woo_sync_product": "Synchroniser le produit",
   "txt_woo_syncing_product": "Synchronisation...",
-  "txt_woo_product_synced": "{n} produit(s) synchronisé(s) vers WooCommerce",
+  "txt_woo_synced": "Synchronisé",
+  "txt_woo_retry_sync": "Réessayer la synchronisation",
+  "txt_woo_product_synced": "{{n}} produit(s) synchronisé(s) vers WooCommerce",
   "txt_woo_sync_product_failed": "Échec de la synchronisation du produit",
   "txt_close": "Fermer"
 }

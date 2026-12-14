@@ -509,7 +509,9 @@
   "txt_woo_syncing": "Synkroniserer...",
   "txt_woo_sync_product": "Synkroniser produkt",
   "txt_woo_syncing_product": "Synkroniserer...",
-  "txt_woo_product_synced": "Synkroniserede {n} produkt(er) til WooCommerce",
+  "txt_woo_synced": "Synkroniseret",
+  "txt_woo_retry_sync": "Prøv synkronisering igen",
+  "txt_woo_product_synced": "Synkroniserede {{n}} produkt(er) til WooCommerce",
   "txt_woo_sync_product_failed": "Synkronisering af produkt mislykkedes",
   "txt_close": "Luk"
 }

@@ -6,6 +6,7 @@
 import PAGE_STATUS from '../../../constants/PageStatus';
 import { makeAutoObservable, runInAction } from 'mobx';
 import { notify } from 'aesirx-uikit';
+import i18n from 'i18next';
 import { PIM_PRODUCT_DETAIL_FIELD_KEY } from 'aesirx-lib';
 class ProductDetailViewModel {
   productStore = null;
@@ -63,6 +64,16 @@ class ProductDetailViewModel {
     runInAction(() => {
       if (!data?.error) {
         this.onSuccessHandler(data?.response, 'Updated successfully');
+        // The PIM save succeeded but the non-blocking WooCommerce push may have
+        // failed. Save doesn't reload the product, so mirror the server's
+        // woo_sync_error flag locally to keep the sync button in step.
+        this.productDetailViewModel.formPropsData = {
+          ...this.productDetailViewModel.formPropsData,
+          [PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_SYNC_ERROR]: !!data?.wooSyncError,
+        };
+        if (data?.wooSyncError) {
+          notify(i18n.t('txt_woo_sync_product_failed'), 'error');
+        }
       } else {
         this.onErrorHandler(data?.response);
       }

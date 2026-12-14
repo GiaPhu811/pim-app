@@ -506,7 +506,9 @@
   "txt_woo_syncing": "Синхронізація...",
   "txt_woo_sync_product": "Синхронізувати товар",
   "txt_woo_syncing_product": "Синхронізація...",
-  "txt_woo_product_synced": "Синхронізовано {n} товар(ів) до WooCommerce",
+  "txt_woo_synced": "Синхронізовано",
+  "txt_woo_retry_sync": "Повторити синхронізацію",
+  "txt_woo_product_synced": "Синхронізовано {{n}} товар(ів) до WooCommerce",
   "txt_woo_sync_product_failed": "Не вдалося синхронізувати товар",
   "txt_close": "Закрити"
 }

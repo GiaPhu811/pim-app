@@ -509,7 +509,9 @@
   "txt_woo_syncing": "กำลังซิงค์...",
   "txt_woo_sync_product": "ซิงค์สินค้า",
   "txt_woo_syncing_product": "กำลังซิงค์...",
-  "txt_woo_product_synced": "ซิงค์สินค้า {n} รายการไปยัง WooCommerce แล้ว",
+  "txt_woo_synced": "ซิงค์แล้ว",
+  "txt_woo_retry_sync": "ลองซิงค์อีกครั้ง",
+  "txt_woo_product_synced": "ซิงค์สินค้า {{n}} รายการไปยัง WooCommerce แล้ว",
   "txt_woo_sync_product_failed": "ซิงค์สินค้าไม่สำเร็จ",
   "txt_close": "ปิด"
 }

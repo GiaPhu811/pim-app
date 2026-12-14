@@ -506,7 +506,9 @@
   "txt_woo_syncing": "Sinkronizacija...",
   "txt_woo_sync_product": "Sinkroniziraj proizvod",
   "txt_woo_syncing_product": "Sinkronizacija...",
-  "txt_woo_product_synced": "Sinkronizirano {n} proizvoda u WooCommerce",
+  "txt_woo_synced": "Sinkronizirano",
+  "txt_woo_retry_sync": "Ponovno pokušaj sinkronizaciju",
+  "txt_woo_product_synced": "Sinkronizirano {{n}} proizvoda u WooCommerce",
   "txt_woo_sync_product_failed": "Sinkronizacija proizvoda nije uspjela",
   "txt_close": "Zatvori"
 }

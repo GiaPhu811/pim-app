@@ -35,7 +35,7 @@ export default class ProductStore {
 
       resultOnSave = await aesirxPimProductApiService.update(convertedUpdateGeneralData);
 
-      return { error: false, response: resultOnSave?.result };
+      return { error: false, response: resultOnSave?.result, wooSyncError: resultOnSave?.woo_sync_message };
     } catch (error) {
       console.error(error);
       return { error: true, response: error?.response?.data };
